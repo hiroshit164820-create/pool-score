@@ -365,6 +365,49 @@
     </div>
   </section>
 
+  <!-- ================= 練習メモ ================= -->
+  <!-- 動画で見たコツや練習で気づいたことを文章で残す（本人の指示 2026-12-25）。
+       球の配置を残す「練習配置」とは別物 -->
+  <section id="screenMemo" class="screen">
+    <div class="topbar">
+      <div>
+        <h1>練習メモ</h1>
+        <div class="sub" id="memoSub"></div>
+      </div>
+      <button id="memoNewBtn" class="small primary">＋ 新しいメモ</button>
+    </div>
+
+    <div class="memo-body">
+      <!-- 一覧 -->
+      <div id="memoListView">
+        <div class="list" id="memoList"></div>
+      </div>
+
+      <!-- 書く・読む -->
+      <div id="memoEditView" hidden>
+        <label class="memo-label" for="memoTitle">題</label>
+        <input id="memoTitle" class="memo-input" type="text" maxlength="80"
+          placeholder="例: フィラーの狙い方（ゴーストボール）" autocomplete="off">
+
+        <label class="memo-label" for="memoText">本文</label>
+        <textarea id="memoText" class="memo-text" rows="10" maxlength="5000"
+          placeholder="コツ・手順・気づいたことなど"></textarea>
+
+        <label class="memo-label" for="memoSource">出どころ（任意）</label>
+        <input id="memoSource" class="memo-input" type="text" maxlength="300"
+          placeholder="動画のURLなど" autocomplete="off">
+        <a id="memoSourceLink" class="memo-source-link" href="#" target="_blank"
+          rel="noopener noreferrer" hidden>出どころを開く ›</a>
+
+        <div class="memo-actions">
+          <button id="memoSaveBtn" class="primary">保存</button>
+          <button id="memoBackBtn" class="ghost">一覧にもどる</button>
+          <button id="memoDeleteBtn" class="ghost danger">削除</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 練習配置 ================= -->
   <!-- ================= 5-9 / 5-10（ハウスゲーム） =================
        既存の8種目はA/Bの2サイド前提。5-9は3人以上で遊ぶため、
@@ -777,6 +820,7 @@
 <script src="js/ui_money.js"></script>
 <script src="js/ui_kailun.js"></script>
 <script src="js/ui_layout.js"></script>
+<script src="js/ui_memo.js"></script>
 <script src="js/app.js"></script>
 <script>
 // オフラインでも使えるようにする。file:// で開いた場合は登録しない（動かないため）

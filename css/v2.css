@@ -3279,3 +3279,23 @@ select.goal-more.is-picked {
   min-width: max-content;
   white-space: nowrap;
 }
+
+/* ---------- 練習メモ（2026-12-25） ---------- */
+.memo-body { padding: 12px 14px 96px; }
+.memo-item {
+  display: block; width: 100%; text-align: left; margin: 0 0 10px;
+  padding: 12px 14px; border-radius: 10px;
+}
+.memo-item .mi-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.memo-item .mi-body {
+  font-size: 14px; opacity: .85; white-space: pre-line;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.memo-item .mi-date { font-size: 12px; opacity: .65; margin-top: 6px; }
+.memo-label { display: block; margin: 14px 0 4px; font-weight: 700; font-size: 14px; }
+.memo-input, .memo-text { width: 100%; box-sizing: border-box; font-size: 16px; }
+.memo-text { min-height: 180px; line-height: 1.6; }
+.memo-source-link { display: inline-block; margin-top: 8px; font-size: 14px; }
+.memo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.memo-actions button { flex: 1 1 auto; min-height: 44px; }

@@ -130,6 +130,15 @@ const HOME = (function () {
       );
     }
 
+    // ---- 練習メモ ----
+    // 動画で見たコツなどを文章で残す場所（本人の指示 2026-12-25）
+    if (typeof MEMO !== "undefined") {
+      const n = STORE.listMemos().length;
+      body.appendChild(
+        goButton("練習メモ" + (n ? "（" + n + "件）" : ""), function () { MEMO.open(); }, "home-memo")
+      );
+    }
+
     // ---- 直近の試合 ----
     // 直近の試合は3件まで（本人の指示 2026-08-22。08-21に5件へ増やしたが戻す）
     const done = matches.filter(function (m) { return m.finished; }).slice(0, 3);

@@ -179,7 +179,7 @@ with sync_playwright() as p:
     arrows = pg.eval_on_selector_all("#homeBody .home-go .hg-arrow", "e => e.length")
     gos = pg.eval_on_selector_all("#homeBody .home-go", "e => e.length")
     print("   行き先ボタン %d個 / 矢印 %d個" % (gos, arrows))
-    check(gos == 3, "行き先のあるボタンが3つ", gos)
+    check(gos == 4, "行き先のあるボタンが4つ（成績・取り込み・練習メモ・履歴）", gos)
     check(arrows == gos, "全部に矢印が付いている", {"ボタン": gos, "矢印": arrows})
 
     section("5. 文字が読める明るさの差がある")

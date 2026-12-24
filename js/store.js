@@ -12,6 +12,7 @@ const STORE = (function () {
   const KEY_SETTINGS = "pool_settings";
   const KEY_LAYOUTS = "pool_layouts"; // 練習配置
   const KEY_MONEY = "pool_money_results"; // 5-9 / 5-10 の結果
+  const KEY_MEMOS = "pool_practice_memos"; // 練習メモ（2026-12-25）
 
   function readJSON(key, fallback) {
     try {
@@ -402,6 +403,63 @@ const STORE = (function () {
     if (at < 0) return false;
     all[at].deletedAt = new Date().toISOString();
     return writeJSON(KEY_LAYOUTS, all);
+  }
+
+  /* ---- 練習メモ ----
+   * 動画で見たコツや、練習で気づいたことを文章で残す。
+   * 球の配置（練習配置）や試合の記録とは無関係なので、別のキーで持つ。
+   * 消したメモは deletedAt を付けて残す（練習配置と同じ作り）。
+   */
+
+  const MEMO_TITLE_MAX = 80;
+  const MEMO_BODY_MAX = 5000;
+  const MEMO_SOURCE_MAX = 300;
+
+  function listMemos() {
+    return readJSON(KEY_MEMOS, [])
+      .filter(function (m) { return !m.deletedAt; })
+      .sort(function (a, b) {
+        return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+      });
+  }
+
+  function loadMemo(id) {
+    return readJSON(KEY_MEMOS, []).find(function (m) {
+      return m.id === id && !m.deletedAt;
+    }) || null;
+  }
+
+  /**
+   * メモを保存する。id があれば上書き、無ければ新規。
+   * 題も本文も空のときは保存しない（null を返す）。
+   */
+  function saveMemo(memo) {
+    const title = String(memo.title || "").trim().slice(0, MEMO_TITLE_MAX);
+    const body = String(memo.body || "").trim().slice(0, MEMO_BODY_MAX);
+    if (!title && !body) return null;
+    const all = readJSON(KEY_MEMOS, []);
+    const now = new Date().toISOString();
+    const at = all.findIndex(function (m) { return m.id === memo.id; });
+    const item = {
+      id: memo.id || ("M_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      title: title || body.split(String.fromCharCode(10))[0].slice(0, 30),
+      body: body,
+      // 出どころ（動画のURLなど）。任意
+      source: String(memo.source || "").trim().slice(0, MEMO_SOURCE_MAX),
+      createdAt: at >= 0 ? (all[at].createdAt || now) : now,
+      updatedAt: now,
+    };
+    if (at >= 0) all[at] = item;
+    else all.unshift(item);
+    return writeJSON(KEY_MEMOS, all) ? item : null;
+  }
+
+  function deleteMemo(id) {
+    const all = readJSON(KEY_MEMOS, []);
+    const at = all.findIndex(function (m) { return m.id === id; });
+    if (at < 0) return false;
+    all[at].deletedAt = new Date().toISOString();
+    return writeJSON(KEY_MEMOS, all);
   }
 
   /* ---- 5-9 / 5-10 の結果 ---- */
@@ -1401,6 +1459,10 @@ const STORE = (function () {
     listMoneyResults: listMoneyResults,
     saveMoneyResult: saveMoneyResult,
     deleteMoneyResult: deleteMoneyResult,
+    listMemos: listMemos,
+    loadMemo: loadMemo,
+    saveMemo: saveMemo,
+    deleteMemo: deleteMemo,
     listLayouts: listLayouts,
     saveLayout: saveLayout,
     loadLayout: loadLayout,

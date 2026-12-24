@@ -8,7 +8,7 @@
  *   CACHE_VERSION を上げると古いキャッシュを捨てて入れ替える。
  *   ファイルを変更したときは必ずこの数字を上げること。
  */
-const CACHE_VERSION = "v56";
+const CACHE_VERSION = "v57";
 const CACHE_NAME = "pool-score-" + CACHE_VERSION;
 
 const ASSETS = [
@@ -45,6 +45,7 @@ const ASSETS = [
   "./js/ui_money.js",
   "./js/ui_kailun.js",
   "./js/ui_layout.js",
+  "./js/ui_memo.js",
   "./js/app.js",
   "./icon-192.png",
   "./icon-512.png",
